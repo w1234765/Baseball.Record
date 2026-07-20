@@ -1,0 +1,2190 @@
+/* =========================================================
+   1. 기본 설정
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-1: #020617;
+  --bg-2: #0f172a;
+  --bg-3: #111827;
+
+  --white: #ffffff;
+  --card: rgba(255, 255, 255, 0.97);
+
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #dbeafe;
+  --blue-soft: #eff6ff;
+
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --green-light: #dcfce7;
+
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --red-light: #fee2e2;
+
+  --orange: #f97316;
+  --orange-light: #ffedd5;
+
+  --text: #0f172a;
+  --text-sub: #475569;
+  --text-light: #94a3b8;
+
+  --line: #e2e8f0;
+  --line-dark: #cbd5e1;
+
+  --rank-width: 72px;
+  --player-width: 160px;
+  --team-width: 170px;
+
+  --shadow-large:
+    0 30px 90px rgba(0, 0, 0, 0.4);
+
+  --shadow-medium:
+    0 18px 45px rgba(15, 23, 42, 0.2);
+
+  --shadow-small:
+    0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px;
+
+  overflow-x: hidden;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      circle at 8% 3%,
+      rgba(37, 99, 235, 0.78),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 94% 12%,
+      rgba(22, 163, 74, 0.36),
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(14, 165, 233, 0.28),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bg-1),
+      var(--bg-2) 58%,
+      var(--bg-3)
+    );
+}
+
+/* =========================================================
+   2. 전체 앱
+========================================================= */
+
+.app {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   3. 상단 헤더
+========================================================= */
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+  min-width: 0;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+
+  flex: 0 0 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 23px;
+
+  font-size: 35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #dbeafe
+    );
+
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  transform: rotate(-3deg);
+}
+
+.title-wrap > div:last-child {
+  min-width: 0;
+  color: white;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+
+  color: #93c5fd;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2.3px;
+}
+
+.main-header h1 {
+  margin: 0;
+
+  color: white;
+
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 950;
+  letter-spacing: -2px;
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 9px 0 0;
+
+  color: #bfdbfe;
+
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* =========================================================
+   4. 상단 버튼
+========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+
+  cursor: pointer;
+  user-select: none;
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.23);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.3);
+
+  filter: brightness(1.04);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-primary {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #1d4ed8
+    );
+}
+
+.btn-save {
+  color: #166534;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0fdf4,
+      #bbf7d0
+    );
+}
+
+.btn-load {
+  color: #9a3412;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff7ed,
+      #fed7aa
+    );
+}
+
+/* =========================================================
+   5. 메인 카드
+========================================================= */
+
+.card {
+  position: relative;
+
+  width: 100%;
+  padding: 22px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+
+  background:
+    rgba(255, 255, 255, 0.97);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    var(--shadow-large),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.96),
+      transparent
+    );
+}
+
+/* =========================================================
+   6. 툴바
+========================================================= */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+  margin-bottom: 15px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badges span {
+  min-height: 34px;
+  padding: 0 13px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: #f8fafc;
+  color: #334155;
+
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.badges span:nth-child(2) {
+  border-color: #bfdbfe;
+
+  background: var(--blue-light);
+  color: var(--blue-dark);
+}
+
+.badges span:nth-child(3) {
+  border-color: #bbf7d0;
+
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.badges span:nth-child(4) {
+  border-color: #fed7aa;
+
+  background: var(--orange-light);
+  color: #9a3412;
+}
+
+/* =========================================================
+   7. 검색창
+========================================================= */
+
+.search-box {
+  position: relative;
+
+  width: 330px;
+  max-width: 100%;
+
+  flex: 0 0 auto;
+}
+
+.search-box input {
+  width: 100%;
+  height: 46px;
+
+  padding: 0 44px 0 15px;
+
+  border: 1px solid var(--line);
+  border-radius: 15px;
+
+  background: white;
+  color: var(--text);
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.03);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.search-box input::placeholder {
+  color: var(--text-light);
+}
+
+.search-box input:hover {
+  border-color: var(--line-dark);
+}
+
+.search-box input:focus {
+  border-color: var(--blue);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.search-box button {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1f5f9;
+  color: #64748b;
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.search-box button:hover {
+  background: var(--red-light);
+  color: var(--red);
+
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   8. 상태 표시줄
+========================================================= */
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.status-row > div {
+  min-height: 40px;
+  padding: 0 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  background: #f8fafc;
+  color: var(--text-sub);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.status-row strong {
+  margin: 0 4px;
+
+  color: var(--blue-dark);
+
+  font-size: 17px;
+  font-weight: 950;
+}
+
+#saveStatus {
+  border-color: #bbf7d0;
+
+  background: #ecfdf5;
+  color: var(--green-dark);
+}
+
+/* =========================================================
+   9. 테이블 외곽
+========================================================= */
+
+.table-shell {
+  width: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  background: white;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+    var(--shadow-small);
+}
+
+.table-scroll {
+  width: 100%;
+  max-height: 72vh;
+
+  overflow: auto;
+
+  background: white;
+}
+
+/* =========================================================
+   10. 스크롤바
+========================================================= */
+
+.table-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #3b82f6,
+      #1d4ed8
+    );
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(
+      180deg,
+      #2563eb,
+      #1e40af
+    );
+}
+
+.table-scroll::-webkit-scrollbar-corner {
+  background: #e2e8f0;
+}
+
+/* =========================================================
+   11. 테이블 기본
+========================================================= */
+
+.record-table{
+    width:max-content;
+    min-width:100%;
+
+    border-collapse:separate;
+    border-spacing:0;
+
+    table-layout:fixed;
+}
+
+/* =========================================================
+   12. 헤더
+========================================================= */
+
+.record-table thead th{
+
+    position:sticky;
+    top:0;
+
+    z-index:20;
+
+    height:58px;
+
+    padding:0 18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #111827,
+            #020617
+        );
+
+    color:white;
+
+    white-space:nowrap;
+
+    text-align:center;
+
+    font-size:13px;
+    font-weight:900;
+
+    border-bottom:1px solid #1e293b;
+
+    user-select:none;
+}
+
+.record-table thead th:first-child{
+
+    border-top-left-radius:18px;
+
+}
+
+.record-table thead th:last-child{
+
+    border-top-right-radius:18px;
+
+}
+
+/* =========================================================
+   정렬 가능한 헤더
+========================================================= */
+
+.record-table thead th.sortable{
+
+    cursor:pointer;
+
+    transition:
+        background .18s,
+        color .18s,
+        box-shadow .18s;
+
+    background:
+        linear-gradient(
+            180deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+}
+
+.record-table thead th.sortable:hover{
+
+    background:
+        linear-gradient(
+            180deg,
+            #3b82f6,
+            #2563eb
+        );
+
+}
+
+.record-table thead th.sort-active{
+
+    background:
+        linear-gradient(
+            180deg,
+            #60a5fa,
+            #2563eb
+        );
+
+    box-shadow:
+        inset 0 -4px 0 #bfdbfe;
+
+}
+
+.auto-head{
+
+    background:
+        linear-gradient(
+            180deg,
+            #0f766e,
+            #115e59
+        ) !important;
+
+}
+
+.delete-head{
+
+    background:
+        linear-gradient(
+            180deg,
+            #7f1d1d,
+            #450a0a
+        ) !important;
+
+}
+
+/* =========================================================
+   셀 기본
+========================================================= */
+
+.record-table tbody td{
+
+    position:relative;
+
+    height:56px;
+
+    min-width:95px;
+
+    padding:0 16px;
+
+    background:white;
+
+    border-right:1px solid #f1f5f9;
+    border-bottom:1px solid var(--line);
+
+    text-align:center;
+
+    white-space:nowrap;
+
+    font-size:14px;
+    font-weight:700;
+
+    transition:
+        background .15s,
+        color .15s;
+
+}
+
+.record-table tbody tr:nth-child(even) td{
+
+    background:#f8fafc;
+
+}
+
+.record-table tbody tr:hover td{
+
+    background:#eff6ff;
+
+}
+
+.record-table tbody td:last-child{
+
+    border-right:none;
+
+}
+
+/* =========================================================
+   자동 계산 셀
+========================================================= */
+
+.record-table td.auto{
+
+    background:var(--blue-soft);
+
+    color:#1e3a8a;
+
+    font-weight:950;
+
+}
+
+.record-table tbody tr:nth-child(even) td.auto{
+
+    background:var(--blue-light);
+
+}
+
+.record-table tbody tr:hover td.auto{
+
+    background:#bfdbfe;
+
+}
+
+/* =========================================================
+   숫자 셀
+========================================================= */
+
+.record-table td.number{
+
+    color:var(--blue-dark);
+
+    font-weight:900;
+
+    font-variant-numeric:tabular-nums;
+
+}
+
+/* =========================================================
+   13. 순위 셀
+========================================================= */
+
+.record-table td.rank {
+  min-width: var(--rank-width);
+  width: var(--rank-width);
+  max-width: var(--rank-width);
+
+  background: #fff1f2;
+  color: var(--red);
+
+  font-size: 16px;
+  font-weight: 950;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.record-table tbody tr:nth-child(even) td.rank {
+  background: #ffe4e6;
+}
+
+.record-table tbody tr:hover td.rank {
+  background: #fecdd3;
+}
+
+/* =========================================================
+   14. 선수명 셀
+========================================================= */
+
+.record-table td.player {
+  min-width: var(--player-width);
+  width: var(--player-width);
+  max-width: var(--player-width);
+
+  padding-left: 20px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  background: white;
+  color: #020617;
+
+  text-align: left;
+
+  font-size: 15px;
+  font-weight: 950;
+}
+
+.record-table tbody tr:nth-child(even) td.player {
+  background: #f8fafc;
+}
+
+.record-table tbody tr:hover td.player {
+  background: #eff6ff;
+}
+
+/* =========================================================
+   15. 팀명 셀
+========================================================= */
+
+.record-table td.team {
+  min-width: var(--team-width);
+  width: var(--team-width);
+  max-width: var(--team-width);
+
+  padding-left: 20px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  background: white;
+  color: #334155;
+
+  text-align: left;
+
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.record-table tbody tr:nth-child(even) td.team {
+  background: #f8fafc;
+}
+
+.record-table tbody tr:hover td.team {
+  background: #eff6ff;
+}
+
+/* =========================================================
+   16. 왼쪽 고정 열
+========================================================= */
+
+.record-table th.sticky,
+.record-table td.rank,
+.record-table td.player,
+.record-table td.team {
+  position: sticky;
+}
+
+/* 순위 고정 */
+
+.record-table th.rank-head,
+.record-table td.rank {
+  left: 0;
+}
+
+/* 선수명 고정 */
+
+.record-table th.player-head,
+.record-table td.player {
+  left: var(--rank-width);
+}
+
+/* 소속팀 고정 */
+
+.record-table th.team-head,
+.record-table td.team {
+  left: calc(
+    var(--rank-width) +
+    var(--player-width)
+  );
+}
+
+/* 헤더는 항상 셀보다 위 */
+
+.record-table thead th.sticky {
+  z-index: 60;
+}
+
+/* 고정 셀은 일반 셀보다 위 */
+
+.record-table tbody td.rank,
+.record-table tbody td.player,
+.record-table tbody td.team {
+  z-index: 15;
+}
+
+/* 고정 헤더 배경 유지 */
+
+.record-table thead th.rank-head,
+.record-table thead th.player-head,
+.record-table thead th.team-head {
+  background:
+    linear-gradient(
+      180deg,
+      #111827,
+      #020617
+    );
+}
+
+/* 팀명 오른쪽 경계 그림자 */
+
+.record-table th.team-head,
+.record-table td.team {
+  box-shadow:
+    8px 0 18px rgba(15, 23, 42, 0.13);
+}
+
+/* =========================================================
+   17. 텍스트 입력 셀
+========================================================= */
+
+.record-table td.player[contenteditable="true"],
+.record-table td.team[contenteditable="true"] {
+  cursor: text;
+}
+
+.record-table td.player[contenteditable="true"]:focus,
+.record-table td.team[contenteditable="true"]:focus {
+  outline: none;
+
+  background: #fef3c7 !important;
+  color: #111827;
+
+  box-shadow:
+    inset 0 0 0 3px var(--blue);
+}
+
+/* =========================================================
+   18. 숫자 입력값
+========================================================= */
+
+.cell-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 34px;
+  min-height: 28px;
+
+  padding-right: 12px;
+
+  outline: none;
+
+  color: inherit;
+
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-value[contenteditable="true"] {
+  cursor: text;
+}
+
+.cell-value[contenteditable="true"]:focus {
+  outline: none;
+}
+
+/* 숫자 입력 중인 셀 강조 */
+
+.record-table td:has(.cell-value:focus) {
+  background: #fef3c7 !important;
+
+  box-shadow:
+    inset 0 0 0 3px var(--blue);
+}
+
+/* =========================================================
+   19. 1~3위 색상
+========================================================= */
+
+.record-table tbody tr:nth-child(1) td.rank {
+  color: #92400e;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fef3c7,
+      #fde68a
+    );
+}
+
+.record-table tbody tr:nth-child(2) td.rank {
+  color: #475569;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc,
+      #dbe4ef
+    );
+}
+
+.record-table tbody tr:nth-child(3) td.rank {
+  color: #9a3412;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffedd5,
+      #fed7aa
+    );
+}
+
+/* =========================================================
+   20. ▲ ▼ 스테퍼 버튼
+========================================================= */
+
+.stepper {
+  position: absolute;
+
+  top: 50%;
+  right: 3px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0;
+
+  transform: translateY(-50%);
+
+  opacity: 0.28;
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.record-table td:hover .stepper,
+.record-table td:focus-within .stepper {
+  opacity: 1;
+}
+
+.stepper button {
+  width: 9px;
+  height: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 2px;
+
+  background: transparent;
+  color: #64748b;
+
+  font-family: inherit;
+  font-size: 6px;
+  font-weight: 950;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color 0.12s ease,
+    background 0.12s ease,
+    transform 0.12s ease;
+}
+
+.stepper button:hover {
+  color: var(--blue);
+
+  background: #dbeafe;
+
+  transform: scale(1.08);
+}
+
+.stepper button:active {
+  transform: scale(0.9);
+}
+
+/* =========================================================
+   21. 삭제 버튼
+========================================================= */
+
+.record-table td:last-child {
+  min-width: 84px;
+  width: 84px;
+}
+
+.delete-btn {
+  min-width: 54px;
+  height: 31px;
+
+  padding: 0 12px;
+
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff1f2,
+      #fee2e2
+    );
+
+  color: var(--red);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.delete-btn:hover {
+  border-color: var(--red);
+
+  background:
+    linear-gradient(
+      180deg,
+      #ef4444,
+      #b91c1c
+    );
+
+  color: white;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 16px rgba(220, 38, 38, 0.26);
+}
+
+.delete-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* =========================================================
+   22. 검색 결과 숨김
+========================================================= */
+
+.record-table tbody tr.search-hidden {
+  display: none;
+}
+
+/* =========================================================
+   23. 행 등장 효과
+========================================================= */
+
+.record-table tbody tr {
+  animation:
+    row-appear 0.22s ease both;
+}
+
+@keyframes row-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   24. 정렬 중인 헤더
+========================================================= */
+
+.record-table thead th.sort-active {
+  box-shadow:
+    inset 0 -4px 0 #bfdbfe,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   25. 정렬 중인 셀
+========================================================= */
+
+.record-table td.sorted-cell {
+  background: #ecfeff !important;
+  color: #0f766e !important;
+
+  box-shadow:
+    inset 0 0 0 2px rgba(13, 148, 136, 0.22);
+}
+
+/* =========================================================
+   26. 마지막 행
+========================================================= */
+
+.record-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   27. 마지막 열
+========================================================= */
+
+.record-table tbody td:last-child,
+.record-table thead th:last-child {
+  border-right: none;
+}
+
+/* =========================================================
+   28. 빈 값 표시
+========================================================= */
+
+.cell-value:empty::before {
+  content: "0";
+
+  color: #94a3b8;
+}
+
+/* =========================================================
+   29. 텍스트 선택
+========================================================= */
+
+.record-table td.player::selection,
+.record-table td.team::selection,
+.cell-value::selection {
+  background: #bfdbfe;
+  color: #0f172a;
+}
+
+/* =========================================================
+   30. 클릭 가능한 헤더 접근성
+========================================================= */
+
+.record-table thead th.sortable:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: -3px;
+}
+
+/* =========================================================
+   31. 하단 정보 영역
+========================================================= */
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 16px;
+  margin-top: 15px;
+
+  color: var(--text-light);
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* =========================================================
+   32. 저장 상태 변화
+========================================================= */
+
+#saveStatus {
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+#saveStatus.saving {
+  border-color: #fde68a;
+
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+#saveStatus.saved {
+  border-color: #bbf7d0;
+
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+#saveStatus.error {
+  border-color: #fecaca;
+
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* =========================================================
+   33. 버튼 포커스
+========================================================= */
+
+.btn:focus-visible,
+.delete-btn:focus-visible,
+.search-box button:focus-visible,
+.stepper button:focus-visible {
+  outline: 3px solid rgba(147, 197, 253, 0.95);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   34. 버튼 비활성 상태
+========================================================= */
+
+.btn:disabled,
+.delete-btn:disabled,
+.stepper button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.5;
+  filter: grayscale(0.4);
+
+  transform: none;
+}
+
+/* =========================================================
+   35. 행 삭제 직전 효과
+========================================================= */
+
+.record-table tbody tr.removing {
+  pointer-events: none;
+
+  animation:
+    row-remove 0.22s ease forwards;
+}
+
+@keyframes row-remove {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+/* =========================================================
+   36. 행 추가 효과
+========================================================= */
+
+.record-table tbody tr.new-row td {
+  animation:
+    cell-flash 0.7s ease;
+}
+
+@keyframes cell-flash {
+  0% {
+    background: #dcfce7;
+  }
+
+  100% {
+    background: inherit;
+  }
+}
+
+/* =========================================================
+   37. 표가 비어 있을 때
+========================================================= */
+
+.empty-row td {
+  height: 160px !important;
+
+  background: #f8fafc !important;
+  color: var(--text-light) !important;
+
+  text-align: center !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
+.empty-row:hover td {
+  background: #f8fafc !important;
+}
+
+/* =========================================================
+   38. 검색 결과 없음 표시
+========================================================= */
+
+.no-search-result td {
+  height: 130px !important;
+
+  background: #f8fafc !important;
+  color: var(--text-light) !important;
+
+  text-align: center !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
+/* =========================================================
+   39. 좁은 화면 대응
+========================================================= */
+
+@media (max-width: 1100px) {
+  body {
+    padding: 24px;
+  }
+
+  .main-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .status-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .status-row > div {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   40. 태블릿 대응
+========================================================= */
+
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  .logo {
+    width: 58px;
+    height: 58px;
+
+    flex-basis: 58px;
+
+    border-radius: 18px;
+
+    font-size: 29px;
+  }
+
+  .main-header h1 {
+    font-size: 32px;
+    letter-spacing: -1.4px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .card {
+    padding: 14px;
+
+    border-radius: 22px;
+  }
+
+  .badges {
+    gap: 6px;
+  }
+
+  .badges span {
+    min-height: 31px;
+    padding: 0 10px;
+
+    font-size: 11px;
+  }
+
+  .table-shell {
+    border-radius: 17px;
+  }
+
+  .table-scroll {
+    max-height: 68vh;
+  }
+
+  .footer-row {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   41. 모바일 고정 열 크기 조정
+========================================================= */
+
+@media (max-width: 620px) {
+  :root {
+    --rank-width: 58px;
+    --player-width: 132px;
+    --team-width: 142px;
+  }
+
+  .record-table thead th {
+    height: 52px;
+    padding: 0 13px;
+
+    font-size: 12px;
+  }
+
+  .record-table tbody td {
+    height: 52px;
+    min-width: 82px;
+
+    padding: 0 13px;
+
+    font-size: 13px;
+  }
+
+  .record-table td.rank {
+    font-size: 14px;
+  }
+
+  .record-table td.player {
+    padding-left: 14px;
+
+    font-size: 14px;
+  }
+
+  .record-table td.team {
+    padding-left: 14px;
+
+    font-size: 13px;
+  }
+
+  .cell-value {
+    min-width: 29px;
+    min-height: 24px;
+
+    padding-right: 10px;
+  }
+
+  .stepper {
+    right: 2px;
+  }
+
+  .stepper button {
+    width: 8px;
+    height: 7px;
+
+    font-size: 5px;
+  }
+
+  .delete-btn {
+    min-width: 48px;
+    height: 28px;
+
+    padding: 0 9px;
+
+    font-size: 11px;
+  }
+
+  .record-table td:last-child {
+    min-width: 72px;
+    width: 72px;
+  }
+}
+
+/* =========================================================
+   42. 아주 작은 화면
+========================================================= */
+
+@media (max-width: 430px) {
+  body {
+    padding: 10px;
+  }
+
+  .title-wrap {
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+
+    flex-basis: 48px;
+
+    border-radius: 15px;
+
+    font-size: 24px;
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .main-header h1 {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    margin-top: 6px;
+
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 10px;
+
+    border-radius: 18px;
+  }
+
+  .badges span {
+    font-size: 10px;
+  }
+
+  .status-row > div {
+    min-height: 36px;
+
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   43. 로딩 상태
+========================================================= */
+
+body.loading {
+  overflow: hidden;
+}
+
+body.loading::after {
+  content: "기록을 불러오는 중...";
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(2, 6, 23, 0.78);
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: 900;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   44. 알림 메시지
+========================================================= */
+
+.toast {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 10000;
+
+  min-width: 220px;
+  max-width: 360px;
+
+  padding: 14px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0f172a,
+      #1e293b
+    );
+
+  color: white;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35);
+
+  animation:
+    toast-in 0.25s ease both;
+}
+
+.toast.success {
+  background:
+    linear-gradient(
+      135deg,
+      #166534,
+      #15803d
+    );
+}
+
+.toast.error {
+  background:
+    linear-gradient(
+      135deg,
+      #991b1b,
+      #b91c1c
+    );
+}
+
+.toast.hide {
+  animation:
+    toast-out 0.2s ease forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* =========================================================
+   45. 인쇄 스타일
+========================================================= */
+
+@media print {
+  body {
+    padding: 0;
+
+    background: white;
+  }
+
+  .main-header {
+    color: black;
+  }
+
+  .header-actions,
+  .toolbar,
+  .status-row,
+  .footer-row,
+  .delete-head,
+  .record-table td:last-child,
+  .stepper {
+    display: none !important;
+  }
+
+  .card {
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+  }
+
+  .table-shell {
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+  }
+
+  .table-scroll {
+    max-height: none;
+
+    overflow: visible;
+  }
+
+  .record-table {
+    width: 100%;
+  }
+
+  .record-table thead th {
+    position: static;
+
+    color: black;
+    background: #e2e8f0 !important;
+  }
+
+  .record-table td.rank,
+  .record-table td.player,
+  .record-table td.team {
+    position: static;
+  }
+}
+
+/* =========================================================
+   46. 움직임 최소화 설정
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   47. 고정 열 겹침 방지
+========================================================= */
+
+.record-table thead th.rank-head {
+  width: var(--rank-width);
+  min-width: var(--rank-width);
+  max-width: var(--rank-width);
+}
+
+.record-table thead th.player-head {
+  width: var(--player-width);
+  min-width: var(--player-width);
+  max-width: var(--player-width);
+}
+
+.record-table thead th.team-head {
+  width: var(--team-width);
+  min-width: var(--team-width);
+  max-width: var(--team-width);
+}
+
+/* =========================================================
+   48. 고정 열 배경 최종 보정
+========================================================= */
+
+.record-table tbody td.rank {
+  background: #fff1f2;
+}
+
+.record-table tbody td.player,
+.record-table tbody td.team {
+  background: #ffffff;
+}
+
+.record-table tbody tr:nth-child(even) td.rank {
+  background: #ffe4e6;
+}
+
+.record-table tbody tr:nth-child(even) td.player,
+.record-table tbody tr:nth-child(even) td.team {
+  background: #f8fafc;
+}
+
+.record-table tbody tr:hover td.rank {
+  background: #fecdd3;
+}
+
+.record-table tbody tr:hover td.player,
+.record-table tbody tr:hover td.team {
+  background: #eff6ff;
+}
+
+/* =========================================================
+   49. 1~3위 배경 최종 유지
+========================================================= */
+
+.record-table tbody tr:nth-child(1) td.rank {
+  background:
+    linear-gradient(
+      135deg,
+      #fef3c7,
+      #fde68a
+    );
+}
+
+.record-table tbody tr:nth-child(2) td.rank {
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc,
+      #dbe4ef
+    );
+}
+
+.record-table tbody tr:nth-child(3) td.rank {
+  background:
+    linear-gradient(
+      135deg,
+      #ffedd5,
+      #fed7aa
+    );
+}
+
+/* =========================================================
+   50. 자동 계산 셀 보정
+========================================================= */
+
+.record-table tbody td.auto {
+  cursor: default;
+  user-select: text;
+}
+
+.record-table tbody td.auto:empty::before {
+  content: ".000";
+  color: #64748b;
+}
+
+/* 안타 칸은 정수 표시 */
+
+.record-table tbody td.hits:empty::before {
+  content: "0";
+}
+
+/* =========================================================
+   51. 정렬 헤더 표시
+========================================================= */
+
+.record-table thead th.sortable::after {
+  content: "";
+
+  display: inline-block;
+
+  width: 0;
+  height: 0;
+
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.record-table thead th.sort-active[data-direction="desc"]::after {
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid white;
+}
+
+.record-table thead th.sort-active[data-direction="asc"]::after {
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6px solid white;
+}
+
+/* =========================================================
+   52. 입력값이 너무 길 때
+========================================================= */
+
+.cell-value {
+  max-width: 62px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-table td.player,
+.record-table td.team {
+  word-break: keep-all;
+}
+
+/* =========================================================
+   53. 표 첫 번째와 마지막 모서리
+========================================================= */
+
+.record-table thead th:first-child {
+  border-top-left-radius: 18px;
+}
+
+.record-table thead th:last-child {
+  border-top-right-radius: 18px;
+}
+
+.record-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 18px;
+}
+
+.record-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 18px;
+}
+
+/* =========================================================
+   54. 마우스 드래그 선택 보정
+========================================================= */
+
+.record-table {
+  user-select: none;
+}
+
+.record-table td.player,
+.record-table td.team,
+.record-table .cell-value,
+.record-table td.auto {
+  user-select: text;
+}
+
+/* =========================================================
+   55. 파이어폭스 스크롤바
+========================================================= */
+
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue) #e2e8f0;
+}
+
+/* =========================================================
+   56. Safari 보정
+========================================================= */
+
+@supports (-webkit-touch-callout: none) {
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .record-table td:has(.cell-value:focus) {
+    box-shadow:
+      inset 0 0 0 2px var(--blue);
+  }
+}
+
+/* =========================================================
+   57. :has 미지원 브라우저용 보정
+========================================================= */
+
+.record-table td.focused-cell {
+  background: #fef3c7 !important;
+
+  box-shadow:
+    inset 0 0 0 3px var(--blue);
+}
+
+/* =========================================================
+   58. 로딩 완료 전 숨김 방지
+========================================================= */
+
+.record-table tbody {
+  visibility: visible;
+}
+
+.record-table tbody.is-loading {
+  visibility: hidden;
+}
+
+/* =========================================================
+   59. 마지막 세부 보정
+========================================================= */
+
+button,
+input,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+input[type="search"] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* =========================================================
+   60. 아주 긴 표를 위한 높이 보정
+========================================================= */
+
+@media (min-height: 900px) {
+  .table-scroll {
+    max-height: 76vh;
+  }
+}
+
+@media (max-height: 700px) {
+  .table-scroll {
+    max-height: 62vh;
+  }
+}
+
+/* =========================================================
+   61. 최종 모바일 보정
+========================================================= */
+
+@media (max-width: 620px) {
+  .record-table thead th.team-head,
+  .record-table td.team {
+    box-shadow:
+      5px 0 10px rgba(15, 23, 42, 0.12);
+  }
+
+  .record-table thead th.sortable::after {
+    margin-left: 3px;
+  }
+}
+
+/* =========================================================
+   62. CSS 끝
+========================================================= */
